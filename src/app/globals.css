@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors - Bazar-X */
+  --color-brand-orange: #FF5722;
+  --color-brand-green: #4CAF50;
+  --color-brand-blue: #2196F3;
+  --color-brand-black: #1A1A1A;
+  --color-brand-slate: #F2F2F2;
+
+  /* Typography */
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui;
+  --font-display: "Rubik", ui-sans-serif, system-ui;
+
+  /* Sharp Geometry */
+  --radius-sm: 0.125rem; /* 2px */
+  --radius-md: 0.25rem;  /* 4px */
+  --radius-lg: 0.5rem;   /* 8px */
+  
+  /* Overrides for Light-Only MVP */
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
+}
+
+:root {
+  --brand-primary: #FF5722;
+  --brand-secondary: #1A1A1A;
+}
+
+body {
+  background-color: var(--color-brand-slate);
+  color: var(--color-brand-black);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Print Styles for Invoices */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background-color: white !important;
+    font-size: 12pt;
+  }
+
+  .invoice-container {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+}
+
+/* Custom Micro-interactions */
+.btn-premium {
+  @apply relative overflow-hidden transition-all duration-300 active:scale-95;
+}
+
+.card-stagger {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+}
